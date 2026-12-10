@@ -11,40 +11,47 @@
   <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="./fonts/fonts.css" />
   <style>
     :root {
-      --bg:#0c0c0e; --card:#161618; --border:#2a2a2e; --fg:#ededef; --muted:#9a9aa2;
-      --primary:#1ed760; --primary-hover:#1fdf64; --primary-fg:#00120a; --radius:14px;
+      --bg:#15120F; --card:#1F1A16; --card-2:#2A241E; --border:#3D342B; --fg:#F4EEE6; --muted:#B3A89A;
+      --primary:#FF7A2E; --primary-hover:#FF965A; --primary-fg:#1A0E04; --radius:12px;
+      --titre:'Bricolage Grotesque',system-ui,sans-serif; --texte:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;
     }
     * { box-sizing:border-box; }
-    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif;
-      background:radial-gradient(1100px 620px at 50% -12%, #15241b 0%, var(--bg) 58%); color:var(--fg);
+    body { margin:0; font-family:var(--texte);
+      background:radial-gradient(1100px 620px at 50% -12%, #2E1D12 0%, var(--bg) 58%); color:var(--fg);
       line-height:1.55; min-height:100vh; }
     a { color:inherit; }
     .wrap { width:100%; max-width:960px; margin:0 auto; padding:34px 18px 56px; }
     .topbar { display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
     .entete { display:flex; align-items:center; gap:13px; }
     .entete svg { width:44px; height:44px; color:var(--primary); }
-    .entete h1 { font-size:25px; font-weight:850; margin:0; letter-spacing:-0.02em; }
+    .entete h1 { font-size:25px; font-family:var(--titre); font-weight:800; margin:0; letter-spacing:-0.02em; }
     .lang { display:flex; gap:4px; }
     .lang button { background:transparent; border:1px solid var(--border); color:var(--muted); border-radius:8px;
       padding:4px 9px; font-size:12px; font-weight:700; cursor:pointer; }
-    .lang button.actif { background:#1d1d20; color:var(--fg); border-color:var(--fg); }
+    .lang button.actif { background:var(--fg); color:var(--bg); border-color:var(--fg); }
 
-    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; border:none; border-radius:9999px;
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; border:none; border-radius:var(--radius);
       padding:13px 26px; font-size:15px; font-weight:700; cursor:pointer; text-decoration:none; font-family:inherit; transition:transform .1s,background .15s; }
     .btn-primary { background:var(--primary); color:var(--primary-fg); }
-    .btn-primary:hover { background:var(--primary-hover); transform:scale(1.03); }
+    .btn-primary:hover { background:var(--primary-hover);  }
     .btn-ghost { background:transparent; color:var(--fg); border:1px solid var(--border); }
-    .btn-ghost:hover { background:#1d1d20; }
+    .btn-ghost:hover { background:var(--card-2); }
     .btn-bloc { width:100%; }
     .card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:18px; }
 
     /* ---------- Landing ---------- */
+    .covers { display:flex; justify-content:center; gap:10px; margin:0 0 30px; }
+    .covers img { width:120px; height:120px; border-radius:10px; border:3px solid var(--bg); }
+    .covers img:nth-child(1) { transform:rotate(-6deg) translateY(6px); }
+    .covers img:nth-child(2) { position:relative; z-index:1; transform:translateY(-8px); }
+    .covers img:nth-child(3) { transform:rotate(6deg) translateY(6px); }
     .hero { text-align:center; padding:44px 8px 26px; }
-    .eyebrow { display:inline-block; background:#10231a; border:1px solid #1c3b2a; color:#7ee2a8; border-radius:9999px;
+    .eyebrow { display:inline-block; background:var(--card-2); border:1px solid var(--border); color:var(--fg); border-radius:6px;
       padding:5px 13px; font-size:12.5px; font-weight:700; margin-bottom:18px; }
-    .hero h2 { font-size:42px; line-height:1.07; font-weight:850; letter-spacing:-0.03em; margin:0 auto 16px; max-width:16ch; }
+    .hero h2 { font-size:42px; line-height:1.07; font-family:var(--titre); font-weight:800; letter-spacing:-0.03em; margin:0 auto 16px; max-width:16ch; }
     .hero p.sub { color:var(--muted); font-size:17px; max-width:52ch; margin:0 auto 24px; }
     .cta-row { display:flex; flex-direction:column; align-items:center; gap:14px; }
     .dl-buttons { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
@@ -62,7 +69,7 @@
       color:var(--muted); margin:56px 0 22px; }
     .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
     .step { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:20px; }
-    .step .num { width:30px; height:30px; border-radius:9999px; background:#10231a; border:1px solid #1c3b2a; color:var(--primary);
+    .step .num { width:30px; height:30px; border-radius:8px; background:var(--card-2); border:1px solid var(--border); color:var(--primary); font-family:var(--titre);
       display:flex; align-items:center; justify-content:center; font-weight:800; font-size:15px; margin-bottom:12px; }
     .step h3 { font-size:16px; margin:0 0 5px; }
     .step p { color:var(--muted); font-size:14px; margin:0; }
@@ -77,7 +84,7 @@
     /* ---------- FAQ ---------- */
     .faq { max-width:760px; margin:0 auto; }
     details { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:0 18px; margin-bottom:10px; }
-    details[open] { border-color:#2f5a40; }
+    details[open] { border-color:var(--primary); }
     summary { list-style:none; cursor:pointer; font-weight:700; font-size:15px; padding:16px 0; display:flex;
       justify-content:space-between; align-items:center; gap:12px; }
     summary::-webkit-details-marker { display:none; }
@@ -86,8 +93,8 @@
     details .ans { color:var(--muted); font-size:14px; padding:0 0 16px; margin:0; }
     details .ans a { color:var(--primary); }
 
-    .band { margin-top:56px; text-align:center; background:linear-gradient(180deg,#13211a,#101013);
-      border:1px solid #1c3b2a; border-radius:18px; padding:38px 20px; }
+    .band { margin-top:56px; text-align:center; background:linear-gradient(180deg,#2E1D12,var(--card));
+      border:1px solid var(--border); border-radius:var(--radius); padding:38px 20px; }
     .band h3 { font-size:24px; font-weight:800; letter-spacing:-0.02em; margin:0 0 18px; }
     .band .cta-row { gap:12px; }
 
@@ -107,9 +114,13 @@
     .teaser { margin-top:14px; font-size:13px; color:var(--muted); }
     .teaser b { color:var(--fg); }
 
+    h1,h2,h3 { font-family:var(--titre); }
+    :focus-visible { outline:2px solid var(--fg); outline-offset:2px; border-radius:4px; }
+    .btn:focus-visible { border-radius:var(--radius); }
     [hidden] { display:none !important; }
     @media (max-width:680px) {
       .hero h2 { font-size:31px; }
+      .covers img { width:92px; height:92px; }
       .steps, .features { grid-template-columns:1fr; }
     }
   </style>
@@ -118,7 +129,7 @@
   <div class="wrap">
     <div class="topbar">
       <div class="entete">
-        <svg viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM72,128a8,8,0,0,1-16,0,72.08,72.08,0,0,1,72-72,8,8,0,0,1,0,16A56.06,56.06,0,0,0,72,128Zm32,0a24,24,0,1,1,24,24A24,24,0,0,1,104,128Zm24,72a8,8,0,0,1,0-16,56.06,56.06,0,0,0,56-56,8,8,0,0,1,16,0A72.08,72.08,0,0,1,128,200Z"/></svg>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9.75 29V18L18.39 9.36" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="miter"/><path d="M24.75 3L22.63 15.02L12.73 5.12Z" fill="currentColor"/></svg>
         <h1>OffRadar</h1>
       </div>
       <div class="lang">
@@ -142,6 +153,7 @@
     <!-- ===================== LANDING ===================== -->
     <main id="landing" hidden>
       <section class="hero">
+        <div class="covers" aria-hidden="true"><img src="./img/cover-1.jpg" alt="" width="120" height="120" /><img src="./img/cover-2.jpg" alt="" width="120" height="120" /><img src="./img/cover-3.jpg" alt="" width="120" height="120" /></div>
         <span class="eyebrow" id="h-eyebrow"></span>
         <h2 id="h-titre"></h2>
         <p class="sub" id="h-sub"></p>
@@ -210,7 +222,7 @@
         dlFirefox: 'Installer sur Firefox',
         // partage
         sTagline: 'Une playlist de découverte, rien que pour toi.',
-        ouvrir: 'Ouvrir dans Spotify',
+        ouvrir: 'Écouter sur Spotify',
         vide: 'Lien de playlist manquant. Demande à la personne de te renvoyer le lien.',
         sPromoTitre: 'Crée tes propres playlists de découverte',
         sPromoTexte: 'Cette playlist a été générée avec ' + MARQUE + ', une extension qui crée des playlists de découverte à partir de ton écoute Spotify.',
@@ -243,9 +255,9 @@
           { q: 'Comment créer mon compte Spotify Developer ?',
             a: 'Tu n’as pas de compte séparé à créer : ton compte Spotify sert aussi de compte développeur. Connecte-toi sur le <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">Spotify Developer Dashboard</a> avec ton compte Premium (le même que celui où tu écoutes ta musique), crée une app, puis colle son « Client ID » dans OffRadar. Le <a href="./setup.html">guide d’installation illustré</a> détaille chaque étape en images ; l’extension te guide aussi au premier lancement.' },
           { q: 'Combien de comptes / d’appareils un compte développeur peut-il gérer ?',
-            a: 'Ton application Spotify Developer (en mode développement) peut autoriser jusqu’à 5 comptes Spotify — largement assez pour toi (et par exemple ta famille) ; chaque compte s’ajoute dans l’onglet « User Management » de ton app. Côté appareils, tu peux utiliser OffRadar sur autant de navigateurs et d’ordinateurs que tu veux : il suffit de refaire la petite configuration (coller ton Client ID) sur chacun. En revanche, ton historique de playlists reste propre à chaque navigateur (voir ci-dessous).' },
+            a: 'Ton application Spotify Developer (en mode développement) peut autoriser jusqu’à 5 comptes Spotify, largement assez pour toi (et par exemple ta famille) ; chaque compte s’ajoute dans l’onglet « User Management » de ton app. Côté appareils, tu peux utiliser OffRadar sur autant de navigateurs et d’ordinateurs que tu veux : il suffit de refaire la petite configuration (coller ton Client ID) sur chacun. En revanche, ton historique de playlists reste propre à chaque navigateur (voir ci-dessous).' },
           { q: 'Pourquoi mes playlists n’apparaissent-elles pas quand je me connecte sur un autre navigateur ?',
-            a: 'Parce qu’OffRadar est une extension qui fonctionne entièrement dans ton navigateur : tes réglages et l’historique des playlists générées sont enregistrés localement, sur cet appareil et ce navigateur uniquement. Rien n’est stocké en ligne — il n’y a pas de compte OffRadar — donc ces données ne se partagent pas d’un navigateur ou d’un appareil à l’autre. Tes playlists elles-mêmes restent bien sûr dans ta bibliothèque Spotify (accessible partout) ; seul l’historique OffRadar est local.' },
+            a: 'Parce qu’OffRadar est une extension qui fonctionne entièrement dans ton navigateur : tes réglages et l’historique des playlists générées sont enregistrés localement, sur cet appareil et ce navigateur uniquement. Rien n’est stocké en ligne (il n’y a pas de compte OffRadar), donc ces données ne se partagent pas d’un navigateur ou d’un appareil à l’autre. Tes playlists elles-mêmes restent bien sûr dans ta bibliothèque Spotify (accessible partout) ; seul l’historique OffRadar est local.' },
           { q: 'Comment conserver une playlist ?',
             a: 'Chaque playlist générée est ajoutée à ta bibliothèque Spotify. Dans OffRadar, seules tes 10 dernières playlists restent dans l’historique : au-delà, les plus anciennes sont automatiquement retirées (d’OffRadar et de ta bibliothèque Spotify). Pour en garder une définitivement, mets-la en favori (l’étoile) : les favoris ne sont jamais supprimés automatiquement.' },
           { q: 'Que se passe-t-il quand je supprime une playlist ?',
@@ -253,7 +265,7 @@
           { q: 'J’ai des suggestions d’amélioration, comment vous les partager ?',
             a: 'Avec grand plaisir, écris-nous à <a href="mailto:hello@getoffradar.com">hello@getoffradar.com</a>. Chaque retour fait évoluer OffRadar.' },
           { q: 'J’ai choisi un style mais la playlist contient des morceaux hors sujet, pourquoi ?',
-            a: 'Spotify ne classe les genres qu’au niveau des artistes (pas des morceaux) et a retiré fin 2024 l’analyse audio des titres. OffRadar déduit donc le style via les genres d’artistes et les tags Last.fm : c’est performant mais parfois approximatif. Si le vivier devient trop étroit, l’extension élargit légèrement les critères pour livrer une playlist complète (elle te le signale). Astuce : combine le style avec la notoriété, ou régénère pour un autre tirage.' },
+            a: 'Spotify ne classe les genres qu’au niveau des artistes (pas des morceaux) et a retiré fin 2024 l’analyse audio des titres. OffRadar déduit donc le style via les genres d’artistes de MusicBrainz, la base musicale ouverte : c’est performant mais parfois approximatif. Si le vivier devient trop étroit, l’extension élargit légèrement les critères pour livrer une playlist complète (elle te le signale). Astuce : combine le style avec la notoriété, ou régénère pour un autre tirage.' },
           { q: 'OffRadar est-il payant ?',
             a: 'Non, OffRadar est entièrement gratuit aujourd’hui. Il te faut seulement un compte Spotify Premium (requis par l’API Spotify) et un compte développeur Spotify gratuit.' },
           { q: 'Sur quels navigateurs ça fonctionne ?',
@@ -269,7 +281,7 @@
         dlChrome: 'Add to Chrome',
         dlFirefox: 'Add to Firefox',
         sTagline: 'A discovery playlist, just for you.',
-        ouvrir: 'Open in Spotify',
+        ouvrir: 'Listen on Spotify',
         vide: 'Missing playlist link. Ask the sender to resend the link.',
         sPromoTitre: 'Create your own discovery playlists',
         sPromoTexte: 'This playlist was generated with ' + MARQUE + ', an extension that builds discovery playlists from your Spotify listening.',
@@ -301,9 +313,9 @@
           { q: 'How do I create my Spotify Developer account?',
             a: 'There is no separate account to create: your Spotify account doubles as your developer account. Sign in to the <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">Spotify Developer Dashboard</a> with your Premium account (the same one you listen to music with), create an app, then paste its “Client ID” into OffRadar. The <a href="./setup.html">illustrated setup guide</a> covers every step in pictures; the extension also walks you through it on first launch.' },
           { q: 'How many accounts / devices can a single developer account support?',
-            a: 'Your Spotify Developer app (in development mode) can authorize up to 5 Spotify accounts — plenty for you (and, say, your family); you add each account under your app’s “User Management” tab. As for devices, you can use OffRadar on as many browsers and computers as you like: just redo the quick setup (paste your Client ID) on each. Your playlist history, however, stays specific to each browser (see below).' },
+            a: 'Your Spotify Developer app (in development mode) can authorize up to 5 Spotify accounts, plenty for you (and, say, your family); you add each account under your app’s “User Management” tab. As for devices, you can use OffRadar on as many browsers and computers as you like: just redo the quick setup (paste your Client ID) on each. Your playlist history, however, stays specific to each browser (see below).' },
           { q: 'Why don’t my playlists show up when I sign in on a different browser?',
-            a: 'Because OffRadar is an extension that runs entirely in your browser: your settings and the history of generated playlists are saved locally, on this device and this browser only. Nothing is stored online — there’s no OffRadar account — so that data doesn’t carry over from one browser or device to another. Your playlists themselves of course stay in your Spotify library (available everywhere); only the OffRadar history is local.' },
+            a: 'Because OffRadar is an extension that runs entirely in your browser: your settings and the history of generated playlists are saved locally, on this device and this browser only. Nothing is stored online (there’s no OffRadar account), so that data doesn’t carry over from one browser or device to another. Your playlists themselves of course stay in your Spotify library (available everywhere); only the OffRadar history is local.' },
           { q: 'How can I save a playlist?',
             a: 'Every playlist you generate is added to your Spotify library. In OffRadar, only your last 10 playlists stay in History: beyond that, the oldest ones are automatically removed (from OffRadar and from your Spotify library). To keep one for good, mark it as a favorite (the star): favorites are never auto-deleted.' },
           { q: 'What happens when I delete a playlist?',
@@ -311,7 +323,7 @@
           { q: 'I have improvement ideas, how can I share them?',
             a: 'Gladly, email us at <a href="mailto:hello@getoffradar.com">hello@getoffradar.com</a>. Every bit of feedback shapes OffRadar.' },
           { q: 'I picked a style but the playlist has off-topic tracks. Why?',
-            a: 'Spotify only classifies genres at the artist level (not per track) and removed per-track audio analysis in late 2024. So OffRadar infers style from artist genres and Last.fm tags: powerful, but sometimes approximate. If the pool gets too narrow, the extension slightly loosens the criteria to deliver a full playlist (and tells you). Tip: combine style with popularity, or regenerate for a different draw.' },
+            a: 'Spotify only classifies genres at the artist level (not per track) and removed per-track audio analysis in late 2024. So OffRadar infers style from artist genres in MusicBrainz, the open music database: powerful, but sometimes approximate. If the pool gets too narrow, the extension slightly loosens the criteria to deliver a full playlist (and tells you). Tip: combine style with popularity, or regenerate for a different draw.' },
           { q: 'Is OffRadar paid?',
             a: 'No, OffRadar is completely free today. You only need a Spotify Premium account (required by the Spotify API) and a free Spotify Developer account.' },
           { q: 'Which browsers does it work on?',

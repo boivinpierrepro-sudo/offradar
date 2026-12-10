@@ -6,29 +6,31 @@
   <title>OffRadar · Nouveautés</title>
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png" />
+  <link rel="stylesheet" href="./fonts/fonts.css" />
   <style>
     :root {
-      --bg:#0c0c0e; --card:#161618; --border:#2a2a2e; --fg:#ededef; --muted:#9a9aa2;
-      --primary:#1ed760; --primary-hover:#1fdf64; --primary-fg:#00120a; --radius:14px;
+      --bg:#15120F; --card:#1F1A16; --card-2:#2A241E; --border:#3D342B; --fg:#F4EEE6; --muted:#B3A89A;
+      --primary:#FF7A2E; --primary-hover:#FF965A; --primary-fg:#1A0E04; --radius:12px;
+      --titre:'Bricolage Grotesque',system-ui,sans-serif; --texte:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;
       --coffee:#ffdd00; --coffee-fg:#0d0c0b;
     }
     * { box-sizing:border-box; }
-    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif;
-      background:radial-gradient(1000px 560px at 50% -12%, #15241b 0%, var(--bg) 58%); color:var(--fg);
+    body { margin:0; font-family:var(--texte);
+      background:radial-gradient(1000px 560px at 50% -12%, #2E1D12 0%, var(--bg) 58%); color:var(--fg);
       line-height:1.55; min-height:100vh; }
     .wrap { width:100%; max-width:640px; margin:0 auto; padding:34px 18px 56px; }
     .topbar { display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; }
     .entete { display:flex; align-items:center; gap:12px; }
     .entete svg { width:38px; height:38px; color:var(--primary); }
-    .entete h1 { font-size:21px; font-weight:850; margin:0; letter-spacing:-0.02em; }
+    .entete h1 { font-size:21px; font-family:var(--titre); font-weight:800; margin:0; letter-spacing:-0.02em; }
     .lang { display:flex; gap:4px; }
     .lang button { background:transparent; border:1px solid var(--border); color:var(--muted); border-radius:8px;
       padding:4px 9px; font-size:12px; font-weight:700; cursor:pointer; }
-    .lang button.actif { background:#1d1d20; color:var(--fg); border-color:var(--fg); }
+    .lang button.actif { background:var(--fg); color:var(--bg); border-color:var(--fg); }
 
-    .eyebrow { display:inline-block; background:#10231a; border:1px solid #1c3b2a; color:#7ee2a8; border-radius:9999px;
+    .eyebrow { display:inline-block; background:var(--card-2); border:1px solid var(--border); color:var(--fg); border-radius:6px;
       padding:4px 12px; font-size:12px; font-weight:700; margin-bottom:14px; }
-    h2 { font-size:30px; line-height:1.1; font-weight:850; letter-spacing:-0.02em; margin:0 0 8px; }
+    h2 { font-size:30px; line-height:1.1; font-family:var(--titre); font-weight:800; letter-spacing:-0.02em; margin:0 0 8px; }
     .sub { color:var(--muted); margin:0 0 26px; font-size:15px; }
 
     .card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:20px 22px; margin-bottom:16px; }
@@ -42,7 +44,7 @@
     .support { text-align:center; }
     .support h3 { font-size:18px; margin:0 0 6px; }
     .support p { color:var(--muted); font-size:14px; margin:0 0 16px; }
-    .btn { display:inline-flex; align-items:center; justify-content:center; gap:9px; border:none; border-radius:9999px;
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:9px; border:none; border-radius:var(--radius);
       padding:13px 24px; font-size:15px; font-weight:800; cursor:pointer; text-decoration:none; font-family:inherit; }
     .btn-coffee { background:var(--coffee); color:var(--coffee-fg); }
     .btn-coffee:hover { filter:brightness(1.05); }
@@ -52,6 +54,9 @@
     footer { text-align:center; color:var(--muted); font-size:13px; margin-top:30px; }
     footer a { color:var(--muted); }
     .disclaimer { font-size:12px; opacity:.8; margin-top:6px; }
+    h1,h2,h3 { font-family:var(--titre); }
+    :focus-visible { outline:2px solid var(--fg); outline-offset:2px; border-radius:4px; }
+    .btn:focus-visible { border-radius:var(--radius); }
     [hidden] { display:none !important; }
   </style>
 </head>
@@ -59,7 +64,7 @@
   <div class="wrap">
     <div class="topbar">
       <div class="entete">
-        <svg viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM72,128a8,8,0,0,1-16,0,72.08,72.08,0,0,1,72-72,8,8,0,0,1,0,16A56.06,56.06,0,0,0,72,128Zm32,0a24,24,0,1,1,24,24A24,24,0,0,1,104,128Zm24,72a8,8,0,0,1,0-16,56.06,56.06,0,0,0,56-56,8,8,0,0,1,16,0A72.08,72.08,0,0,1,128,200Z"/></svg>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9.75 29V18L18.39 9.36" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="miter"/><path d="M24.75 3L22.63 15.02L12.73 5.12Z" fill="currentColor"/></svg>
         <h1>OffRadar</h1>
       </div>
       <div class="lang">
@@ -99,10 +104,10 @@
         titre: 'Quoi de neuf sur OffRadar',
         sub: 'Merci d’utiliser OffRadar ! Voici les améliorations récentes.',
         feats: [
-          ['Filtre « Pays » bien plus fiable', 'Le filtre par pays couvre maintenant 56 pays et trouve les artistes d’après leur vrai pays d’origine.'],
-          ['Bug d’homonymes corrigé', 'Une playlist par pays pouvait faire entrer un artiste d’un autre pays qui portait le même nom. C’est réglé : tu obtiens bien l’artiste du pays choisi.'],
-          ['Alerte « trop de filtres »', 'Un petit message te prévient quand tu cumules trop de critères d’un coup.'],
-          ['Playlists mieux remplies', 'OffRadar va chercher plus loin dans les artistes moins connus pour compléter la playlist au niveau de notoriété que tu as choisi.'],
+          ['La génération de playlists refonctionne', 'Le service qui nous servait à trouver de nouveaux artistes est devenu payant début décembre, et OffRadar ne trouvait plus rien. Il s’appuie maintenant sur MusicBrainz et ListenBrainz, deux bases musicales ouvertes et gratuites.'],
+          ['Nouveau look', 'Nouveau logo, nouvelles couleurs et nouvelles pochettes de playlist. Tes réglages et ton historique ne changent pas.'],
+          ['Écoute chaque titre en un clic', 'Clique sur un titre pour l’ouvrir sur Spotify. Les playlists de l’historique ont aussi leur bouton « Écouter sur Spotify ».'],
+          ['Des messages d’erreur plus clairs', 'Si un service est en panne, OffRadar te le dit au lieu d’accuser tes filtres.'],
         ],
         supTitre: 'OffRadar est gratuit et sans pub',
         supTexte: 'Développé par une seule personne. Si l’outil te plaît, tu peux soutenir son développement en m’offrant un café. Merci 🙏',
@@ -116,10 +121,10 @@
         titre: 'What’s new in OffRadar',
         sub: 'Thanks for using OffRadar! Here are the latest improvements.',
         feats: [
-          ['Much better “Country” filter', 'The country filter now covers 56 countries and finds artists by their real country of origin.'],
-          ['Same-name bug fixed', 'A country playlist could let in an artist from another country who had the same name. Now you get the artist from the country you picked.'],
-          ['“Too many filters” heads-up', 'A small message warns you when you stack on too many filters at once.'],
-          ['Fuller playlists', 'OffRadar digs deeper into lesser-known artists to fill the playlist at the notoriety level you chose.'],
+          ['Playlist generation works again', 'The service we used to find new artists started charging in early December, so OffRadar could not find anything. It now relies on MusicBrainz and ListenBrainz, two free and open music databases.'],
+          ['New look', 'New logo, new colours and new playlist covers. Your settings and history stay the same.'],
+          ['Play any track in one click', 'Click a track to open it on Spotify. Playlists in your history now have a “Listen on Spotify” button too.'],
+          ['Clearer error messages', 'If a service is down, OffRadar tells you instead of blaming your filters.'],
         ],
         supTitre: 'OffRadar is free and ad-free',
         supTexte: 'Built by one person. If you enjoy it, you can support its development by buying me a coffee. Thank you 🙏',

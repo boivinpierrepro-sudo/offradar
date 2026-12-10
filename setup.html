@@ -7,29 +7,31 @@
   <meta name="description" content="Configurer OffRadar en 3 minutes : créer votre app Spotify et coller votre Client ID." />
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png" />
+  <link rel="stylesheet" href="./fonts/fonts.css" />
   <style>
     :root {
-      --bg:#0c0c0e; --card:#161618; --border:#2a2a2e; --fg:#ededef; --muted:#9a9aa2;
-      --primary:#1ed760; --primary-hover:#1fdf64; --primary-fg:#00120a; --radius:14px;
+      --bg:#15120F; --card:#1F1A16; --card-2:#2A241E; --border:#3D342B; --fg:#F4EEE6; --muted:#B3A89A;
+      --primary:#FF7A2E; --primary-hover:#FF965A; --primary-fg:#1A0E04; --radius:12px;
+      --titre:'Bricolage Grotesque',system-ui,sans-serif; --texte:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;
       --warn-bg:#241d10; --warn-border:#4a3a18; --warn-fg:#f0cd7a;
     }
     * { box-sizing:border-box; }
-    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif;
-      background:radial-gradient(1000px 560px at 50% -12%, #15241b 0%, var(--bg) 58%); color:var(--fg);
+    body { margin:0; font-family:var(--texte);
+      background:radial-gradient(1000px 560px at 50% -12%, #2E1D12 0%, var(--bg) 58%); color:var(--fg);
       line-height:1.55; min-height:100vh; }
     .wrap { width:100%; max-width:760px; margin:0 auto; padding:34px 18px 56px; }
     .topbar { display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; }
     .entete { display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit; }
     .entete svg { width:38px; height:38px; color:var(--primary); }
-    .entete h1 { font-size:21px; font-weight:850; margin:0; letter-spacing:-0.02em; }
+    .entete h1 { font-size:21px; font-family:var(--titre); font-weight:800; margin:0; letter-spacing:-0.02em; }
     .lang { display:flex; gap:4px; }
     .lang button { background:transparent; border:1px solid var(--border); color:var(--muted); border-radius:8px;
       padding:4px 9px; font-size:12px; font-weight:700; cursor:pointer; }
-    .lang button.actif { background:#1d1d20; color:var(--fg); border-color:var(--fg); }
+    .lang button.actif { background:var(--fg); color:var(--bg); border-color:var(--fg); }
 
-    .eyebrow { display:inline-block; background:#10231a; border:1px solid #1c3b2a; color:#7ee2a8; border-radius:9999px;
+    .eyebrow { display:inline-block; background:var(--card-2); border:1px solid var(--border); color:var(--fg); border-radius:6px;
       padding:4px 12px; font-size:12px; font-weight:700; margin-bottom:14px; }
-    h2 { font-size:30px; line-height:1.1; font-weight:850; letter-spacing:-0.02em; margin:0 0 8px; }
+    h2 { font-size:30px; line-height:1.1; font-family:var(--titre); font-weight:800; letter-spacing:-0.02em; margin:0 0 8px; }
     .sub { color:var(--muted); margin:0 0 26px; font-size:15px; }
 
     .card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:20px 22px; margin-bottom:16px; }
@@ -44,8 +46,8 @@
     ol.etapes { list-style:none; counter-reset:et; margin:0; padding:0; }
     ol.etapes > li { counter-increment:et; position:relative; padding:0 0 22px 46px; }
     ol.etapes > li::before { content:counter(et); position:absolute; left:0; top:0;
-      width:30px; height:30px; border-radius:50%; background:var(--primary); color:var(--primary-fg);
-      font-weight:850; font-size:15px; display:flex; align-items:center; justify-content:center; }
+      width:30px; height:30px; border-radius:8px; background:var(--primary); color:var(--primary-fg);
+      font-family:var(--titre); font-weight:800; font-size:15px; display:flex; align-items:center; justify-content:center; }
     ol.etapes > li:not(:last-child)::after { content:''; position:absolute; left:14.5px; top:34px; bottom:4px;
       width:1px; background:var(--border); }
     ol.etapes b { display:block; font-weight:700; margin-bottom:3px; }
@@ -55,10 +57,10 @@
     figure.shot img { width:100%; display:block; border-radius:10px; border:1px solid var(--border); }
     figure.shot figcaption { color:var(--muted); font-size:12.5px; margin-top:6px; }
 
-    code.inline { background:#0a0a0c; border:1px solid var(--border); border-radius:6px; padding:2px 7px;
+    code.inline { background:var(--bg); border:1px solid var(--border); border-radius:6px; padding:2px 7px;
       font-size:13px; word-break:break-all; }
 
-    .btn { display:inline-flex; align-items:center; justify-content:center; gap:9px; border:none; border-radius:9999px;
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:9px; border:none; border-radius:var(--radius);
       padding:12px 22px; font-size:15px; font-weight:800; cursor:pointer; text-decoration:none; font-family:inherit; }
     .btn-primary { background:var(--primary); color:var(--primary-fg); }
     .btn-primary:hover { background:var(--primary-hover); }
@@ -76,6 +78,9 @@
     footer { text-align:center; color:var(--muted); font-size:13px; margin-top:30px; }
     footer a { color:var(--muted); }
     .disclaimer { font-size:12px; opacity:.8; margin-top:6px; }
+    h1,h2,h3 { font-family:var(--titre); }
+    :focus-visible { outline:2px solid var(--fg); outline-offset:2px; border-radius:4px; }
+    .btn:focus-visible { border-radius:var(--radius); }
     [hidden] { display:none !important; }
   </style>
 </head>
@@ -83,7 +88,7 @@
   <div class="wrap">
     <div class="topbar">
       <a class="entete" href="./index.html">
-        <svg viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM72,128a8,8,0,0,1-16,0,72.08,72.08,0,0,1,72-72,8,8,0,0,1,0,16A56.06,56.06,0,0,0,72,128Zm32,0a24,24,0,1,1,24,24A24,24,0,0,1,104,128Zm24,72a8,8,0,0,1,0-16,56.06,56.06,0,0,0,56-56,8,8,0,0,1,16,0A72.08,72.08,0,0,1,128,200Z"/></svg>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9.75 29V18L18.39 9.36" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="miter"/><path d="M24.75 3L22.63 15.02L12.73 5.12Z" fill="currentColor"/></svg>
         <h1>OffRadar</h1>
       </a>
       <div class="lang">
