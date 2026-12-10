@@ -111,7 +111,6 @@
       <p id="inst-texte"></p>
       <div class="row">
         <a class="btn btn-primary" id="dl-chrome" href="https://chromewebstore.google.com/detail/chngpogljjjhoiffhldbfpbdfmmdjpbl" target="_blank" rel="noopener"></a>
-        <a class="btn btn-ghost" id="dl-ff" href="https://addons.mozilla.org/fr/firefox/addon/offradar/" target="_blank" rel="noopener"></a>
       </div>
     </div>
 
@@ -152,7 +151,6 @@
         instTitre: '1. Installez l’extension',
         instTexte: 'Installez-la d’abord et gardez-la ouverte : vous aurez besoin d’y copier une adresse à l’étape 4.',
         dlChrome: 'Installer sur Chrome',
-        dlFirefox: 'Installer sur Firefox',
         etapesTitre: '2. Créez votre app Spotify',
         etapes: [
           ['Connectez-vous sur Spotify for Developers', 'Ouvrez developer.spotify.com et cliquez sur « Log in » en haut à droite. Connectez-vous avec le compte Spotify que vous utilisez pour écouter de la musique, celui qui a l’abonnement Premium. Un autre compte ne fonctionnera pas : c’est ce compte qui sera relié à OffRadar. Vous n’avez rien de plus à créer, votre compte Spotify sert aussi de compte développeur.', [
@@ -183,7 +181,7 @@
           ['Spotify affiche une erreur « redirect_uri »', 'La Redirect URI n’est pas enregistrée. Rouvrez votre app Spotify, vérifiez que l’adresse copiée depuis OffRadar est bien dans « Redirect URIs », qu’elle a été ajoutée avec « Add », et surtout que vous avez cliqué sur « Save » en bas de la page.'],
           ['Spotify refuse l’accès (erreur 403)', 'Deux causes possibles : le compte connecté n’est pas Premium, ou il n’a pas été ajouté dans l’onglet « User Management » de votre app. Vérifiez les deux, puis reconnectez-vous.'],
           ['J’ai créé l’app avec un autre compte Spotify', 'La configuration doit être faite avec le compte Premium que vous utilisez pour écouter de la musique. Si l’app a été créée depuis un autre compte, ajoutez votre compte Premium dans « User Management », ou refaites l’app en étant connecté avec le bon compte.'],
-          ['Je ne retrouve pas la Redirect URI à copier', 'Elle s’affiche dans OffRadar, à l’étape de configuration, juste au-dessus du champ Client ID. Le bouton « Copier » la met dans votre presse-papiers. Elle est propre à votre navigateur : celle de Chrome ne fonctionne pas dans Firefox.'],
+          ['Je ne retrouve pas la Redirect URI à copier', 'Elle s’affiche dans OffRadar, à l’étape de configuration, juste au-dessus du champ Client ID. Le bouton « Copier » la met dans votre presse-papiers.'],
           ['Mes playlists n’apparaissent pas dans Spotify', 'Sur mobile, elles peuvent mettre un instant à apparaître. Fermez et rouvrez l’application Spotify. La playlist est ajoutée à votre bibliothèque, pas à un dossier particulier.'],
         ],
         finTexte: 'Une question qui n’est pas traitée ici ?',
@@ -200,7 +198,6 @@
         instTitre: '1. Install the extension',
         instTexte: 'Install it first and keep it open: you will need to copy an address from it at step 4.',
         dlChrome: 'Add to Chrome',
-        dlFirefox: 'Add to Firefox',
         etapesTitre: '2. Create your Spotify app',
         etapes: [
           ['Sign in on Spotify for Developers', 'Go to developer.spotify.com and click “Log in” at the top right. Sign in with the Spotify account you actually listen to music with, the one with the Premium subscription. Another account will not work: this is the account that gets linked to OffRadar. There is nothing extra to create, your Spotify account doubles as your developer account.', [
@@ -231,7 +228,7 @@
           ['Spotify shows a “redirect_uri” error', 'The Redirect URI is not saved. Reopen your Spotify app, check that the address copied from OffRadar is in “Redirect URIs”, that you added it with “Add”, and above all that you clicked “Save” at the bottom of the page.'],
           ['Spotify denies access (403 error)', 'Two possible causes: the connected account is not Premium, or it was not added under your app’s “User Management” tab. Check both, then sign in again.'],
           ['I created the app with a different Spotify account', 'Setup has to be done with the Premium account you listen to music with. If the app was created from another account, add your Premium account under “User Management”, or create the app again while signed in with the right account.'],
-          ['I cannot find the Redirect URI to copy', 'It is shown inside OffRadar, on the setup screen, just above the Client ID field. The “Copy” button puts it on your clipboard. It is specific to your browser: the Chrome one will not work in Firefox.'],
+          ['I cannot find the Redirect URI to copy', 'It is shown inside OffRadar, on the setup screen, just above the Client ID field. The “Copy” button puts it on your clipboard.'],
           ['My playlists do not show up in Spotify', 'On mobile they can take a moment to appear. Close and reopen the Spotify app. The playlist is added to your library, not to a particular folder.'],
         ],
         finTexte: 'A question that is not covered here?',
@@ -258,7 +255,6 @@
       $('inst-titre').textContent = t.instTitre;
       $('inst-texte').textContent = t.instTexte;
       $('dl-chrome').textContent = t.dlChrome;
-      $('dl-ff').textContent = t.dlFirefox;
       $('etapes-titre').textContent = t.etapesTitre;
       $('etapes').innerHTML = t.etapes.map(([titre, desc, images]) => `
         <li><b>${esc(titre)}</b><p>${esc(desc)}</p>
