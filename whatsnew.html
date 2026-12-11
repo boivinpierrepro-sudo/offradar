@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OffRadar · Nouveautés</title>
-  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
-  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=2" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png?v=2" />
   <link rel="stylesheet" href="./fonts/fonts.css" />
   <style>
     :root {
@@ -104,6 +104,8 @@
         titre: 'Quoi de neuf sur OffRadar',
         sub: 'Merci d’utiliser OffRadar ! Voici les améliorations récentes.',
         feats: [
+          ['Des curseurs plus logiques', 'Plus tu vas vers la droite, plus tu explores : l’audace et la notoriété vont maintenant de tes goûts et des tubes vers les pépites confidentielles. « Familiarité » s’appelle désormais « Dose d’audace ».', '0.1.8'],
+          ['Efface tes données quand tu veux', 'En te déconnectant, tu peux aussi effacer ta connexion, ton historique et tes favoris de ton navigateur. Tes playlists restent dans Spotify.', '0.1.8'],
           ['La génération de playlists refonctionne', 'Le service qui nous servait à trouver de nouveaux artistes est devenu payant début décembre, et OffRadar ne trouvait plus rien. Il s’appuie maintenant sur MusicBrainz et ListenBrainz, deux bases musicales ouvertes et gratuites.'],
           ['Nouveau look', 'Nouveau logo, nouvelles couleurs et nouvelles pochettes de playlist. Tes réglages et ton historique ne changent pas.'],
           ['Écoute chaque titre en un clic', 'Clique sur un titre pour l’ouvrir sur Spotify. Les playlists de l’historique ont aussi leur bouton « Écouter sur Spotify ».'],
@@ -121,6 +123,8 @@
         titre: 'What’s new in OffRadar',
         sub: 'Thanks for using OffRadar! Here are the latest improvements.',
         feats: [
+          ['Sliders that make more sense', 'The further right you go, the deeper you explore: boldness and fame level now run from your own taste and radio hits to hidden gems. “Familiarity” is now called “Boldness”.', '0.1.8'],
+          ['Delete your data anytime', 'When you log out, you can also delete your sign-in, history and favorites from your browser. Your playlists stay in Spotify.', '0.1.8'],
           ['Playlist generation works again', 'The service we used to find new artists started charging in early December, so OffRadar could not find anything. It now relies on MusicBrainz and ListenBrainz, two free and open music databases.'],
           ['New look', 'New logo, new colours and new playlist covers. Your settings and history stay the same.'],
           ['Play any track in one click', 'Click a track to open it on Spotify. Playlists in your history now have a “Listen on Spotify” button too.'],
@@ -139,6 +143,11 @@
     let lang = localStorage.getItem('lang_partage') || ((navigator.language || '').toLowerCase().startsWith('fr') ? 'fr' : 'en');
     const $ = (id) => document.getElementById(id);
 
+    // Une nouveauté qui porte un numéro de version n'est montrée qu'à partir de cette version
+    // (la page est partagée par toutes les versions encore installées).
+    const num = (v) => v.split('.').reduce((n, x) => n * 1000 + (+x || 0), 0);
+    const visible = (f) => !f[2] || !params.get('to') || num(params.get('to')) >= num(f[2]);
+
     function rendre() {
       const t = T[lang];
       document.documentElement.lang = lang;
@@ -148,7 +157,7 @@
       $('version').textContent = to ? `${t.version} · v${to}` : t.version;
       $('titre').textContent = t.titre;
       $('sub').textContent = t.sub;
-      $('feats').innerHTML = t.feats.map((f) => `<li>${CHECK}<div><b>${f[0]}</b><p>${f[1]}</p></div></li>`).join('');
+      $('feats').innerHTML = t.feats.filter(visible).map((f) => `<li>${CHECK}<div><b>${f[0]}</b><p>${f[1]}</p></div></li>`).join('');
       $('sup-titre').textContent = t.supTitre;
       $('sup-texte').textContent = t.supTexte;
       $('sup-label').textContent = t.supLabel;
